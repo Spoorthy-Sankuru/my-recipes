@@ -38,6 +38,8 @@ input[type=search]{width:100%;margin:28px 0 8px;padding:12px 14px;background:var
 @media (min-width:760px){.cols{grid-template-columns:300px minmax(0,1fr);gap:48px}}
 h3{font-size:1.3rem;margin-bottom:12px}
 ul.ing{list-style:none;margin:0;padding:0}
+h4{font-family:Georgia,"Times New Roman",serif;font-size:1.1rem;margin:0 0 4px}
+ul.ing + h4,.hint + h4{margin-top:28px}
 ul.ing li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
 ul.ing li.done{text-decoration:line-through;color:var(--muted)}
 ul.ing .e{width:1.5em;text-align:center}
@@ -88,6 +90,51 @@ const RECIPES = [
       "Stir-fry the broccoli and mushrooms with pepper and salt in a spray of oil.",
       "Assemble the bowl and dig in ❤️"
     ]
+  },
+  {
+    id: "soya-kebab-paratha-wrap",
+    title: "Soya Kebab Paratha Wrap",
+    blurb: "Cheesy soya kebabs rolled in a paratha with mint chutney and cucumber yogurt.",
+    tags: ["Wrap", "Soya", "Paratha", "Kebab"],
+    groups: [
+      { name: "🤎 Soya kebabs", items: [
+        ["•", "2 cups boiled and squeezed soya granules"],
+        ["•", "1 carrot, grated"],
+        ["•", "1 onion, finely chopped"],
+        ["•", "1 bell pepper, chopped"],
+        ["•", "Coriander"],
+        ["•", "1 tbsp each: salt, chilli powder, cumin powder and garam masala"],
+        ["•", "4 tbsp besan"],
+        ["•", "1 cup grated cheese"],
+        ["•", "Oil for cooking"]
+      ] },
+      { name: "🥒 Cucumber yogurt", items: [
+        ["•", "½ cup Greek yogurt"],
+        ["•", "1 cucumber, grated and squeezed"],
+        ["•", "Coriander"],
+        ["•", "1 tsp salt"]
+      ], note: "Mix everything together." },
+      { name: "🌿 Mint chutney", items: [
+        ["•", "1 cup mint"],
+        ["•", "½ cup coriander"],
+        ["•", "1 green chilli"],
+        ["•", "Ginger"],
+        ["•", "1–2 tsp lemon juice"],
+        ["•", "Salt"],
+        ["•", "A little water"]
+      ], note: "Blend smooth." },
+      { name: "To assemble", items: [
+        ["•", "Paratha or roti"],
+        ["•", "Fresh veggies"]
+      ] }
+    ],
+    steps: [
+      "Mix all kebab ingredients, including 1 cup grated cheese.",
+      "Shape into small patties and pan-fry 3–4 mins per side until golden.",
+      "Heat your paratha or roti.",
+      "Spread mint chutney → cucumber yogurt → cheesy soya kebabs → fresh veggies.",
+      "Roll tightly and toast for 1–2 mins until crisp 🔥"
+    ]
   }
 ];
 
@@ -107,7 +154,7 @@ function el(tag, props, ...kids) {
 
 function matches(r) {
   const q = query.trim().toLowerCase();
-  const hay = [r.title, r.blurb, ...r.tags, ...r.ingredients.map(i => i[1])].join(" ").toLowerCase();
+  const hay = [r.title, r.blurb, ...r.tags, ...(r.groups ? r.groups.flatMap(g => g.items) : r.ingredients).map(i => i[1])].join(" ").toLowerCase();
   return (!q || hay.includes(q)) && (!activeTag || r.tags.includes(activeTag));
 }
 
@@ -148,21 +195,29 @@ function home() {
   renderList(list);
 }
 
+function facts(r) {
+  const f = (v, l) => v ? el("div", {}, el("b", {}, String(v)), el("span", {}, l)) : "";
+  const items = [f(r.servings, r.servings === 1 ? "serving" : "servings"), f(r.calories, "calories"), f(r.protein, "protein"), f(r.fibre, "fibre")].filter(Boolean);
+  return items.length ? el("div", { class: "facts" }, items) : "";
+}
+
 function detail(r) {
   document.title = r.title;
-  const fact = (v, l) => el("div", {}, el("b", {}, v), el("span", {}, l));
-  const ing = el("ul", { class: "ing" }, r.ingredients.map(([e, t]) => {
-    const li = el("li", {}, el("span", { class: "e" }, e), el("span", {}, t));
-    li.addEventListener("click", () => li.classList.toggle("done"));
-    return li;
-  }));
+  const groups = r.groups || [{ items: r.ingredients }];
+  const ing = el("div", {}, groups.flatMap(g => [
+    g.name ? el("h4", {}, g.name) : "",
+    el("ul", { class: "ing" }, g.items.map(([e, t]) => {
+      const li = el("li", {}, el("span", { class: "e" }, e), el("span", {}, t));
+      li.addEventListener("click", () => li.classList.toggle("done"));
+      return li;
+    })),
+    g.note ? el("p", { class: "hint" }, g.note) : ""
+  ]));
   app.replaceChildren(
     el("a", { class: "back", href: "#" }, "← All recipes"),
     el("h1", {}, r.title),
     el("p", { class: "sub" }, r.blurb),
-    el("div", { class: "facts" },
-      fact(String(r.servings), r.servings === 1 ? "serving" : "servings"),
-      fact(r.calories, "calories"), fact(r.protein, "protein"), fact(r.fibre, "fibre")),
+    facts(r),
     el("div", { class: "cols" },
       el("section", {}, el("h3", {}, "Ingredients"), ing, el("p", { class: "hint" }, "Tap an ingredient to cross it off.")),
       el("section", {}, el("h3", {}, "How to make it"), el("ol", { class: "steps" }, r.steps.map(s => el("li", {}, s))))
