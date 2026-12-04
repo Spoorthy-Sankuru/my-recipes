@@ -46,6 +46,9 @@ ul.ing .e{width:1.5em;text-align:center}
 ol.steps{margin:0;padding-left:1.4em}
 ol.steps li{padding:0 0 14px 6px;max-width:62ch}
 ol.steps li::marker{color:var(--accent);font-weight:700}
+.notes{margin:0;padding-left:1.2em;max-width:62ch}
+.notes li{padding-bottom:8px}
+.nh{margin-top:28px}
 .hint{color:var(--muted);font-size:.85rem;margin:10px 0 0}
 </style>
 </head>
@@ -135,6 +138,116 @@ const RECIPES = [
       "Spread mint chutney → cucumber yogurt → cheesy soya kebabs → fresh veggies.",
       "Roll tightly and toast for 1–2 mins until crisp 🔥"
     ]
+  },
+  {
+    id: "walnut-banana-bread",
+    title: "Walnut Banana Bread",
+    blurb: "Banana loaf with walnuts and optional raisins, sweetened with maple syrup or sugar.",
+    tags: ["Baking", "Bread", "Walnuts"],
+    ingredients: [
+      ["🍌", "3 ripe bananas"],
+      ["🧈", "½ cup (8 tbsp) softened butter"],
+      ["🍁", "½ cup and 2 tbsp maple syrup or ¾ cup sugar"],
+      ["🥚", "2 eggs"],
+      ["🌾", "1½ cups all-purpose flour"],
+      ["•", "1 tsp baking soda"],
+      ["🧂", "½ tsp salt"],
+      ["•", "½ tsp vanilla"],
+      ["🌰", "Chopped walnuts"],
+      ["🍇", "Raisins (optional)"]
+    ],
+    steps: [
+      "Preheat oven to 350°F.",
+      "Cream butter + sugar.",
+      "Mash bananas and mix in with eggs.",
+      "Add flour, baking soda and salt.",
+      "Mix in vanilla, walnuts and raisins.",
+      "Pour into a greased loaf pan and bake 55–60 mins, or until a toothpick comes out clean.",
+      "Let it rest for 10 mins before removing from the pan 🍞🤎"
+    ]
+  },
+  {
+    id: "biryani", title: "Biryani",
+    blurb: "Chicken biryani with whole spices, fried onions, mint and lemon.",
+    tags: ["Chicken", "Rice", "Biryani"],
+    groups: [
+      { items: ["Chicken kg", "Rice 3/4 kg", "Curd 200 gms", "Ghee and oil", "Lavangalu 12", "Ilachi 12", "Chekka 6 small pieces", "Star anise 1", "Sahjeera 1 tsp", "Biryani leaf 3", "Painavi anni powder", "Ginger garlic paste 3 tsp", "Ghee", "Karam pasupu", "Salt", "Pudina, coriander", "Lemon 3", "2 onions, fried"] },
+      { name: "For the rice", items: ["Salt", "5 lavangalu", "5 ilachilu", "½ tsp sahjeera", "½ nutmeg", "Japatri", "3 maratimoggalu", "Tsp ghee"] }
+    ]
+  },
+  {
+    id: "murukulu", title: "Murukulu",
+    blurb: "Crunchy rice flour and besan snack with ajwain and sesame.",
+    tags: ["Snack"],
+    groups: [
+      { items: ["1 glass rice flour", "1½ glass besan", "1 spoon ajwain", "3–4 tablespoons chilli powder", "2–3 salt", "1 fist sesame seeds"] },
+      { name: "To grind in a mixer", items: ["1 teaspoon cumin seeds", "7–8 pods", "1 spoon ajwain", "Garlic"] }
+    ],
+    steps: ["In a mixer add the cumin seeds, 7–8 pods, 1 spoon ajwain and garlic, and grind.", "Strain and add the juice to the flour mixture.", "Make a dough using water."]
+  },
+  {
+    id: "peri-peri-chicken-tenders", title: "Peri Peri Chicken Tenders with Creamy Yogurt Dip",
+    blurb: "Air-fried chicken strips in a cornflake crust with a peri-peri yogurt dip.",
+    tags: ["Chicken", "Air fryer", "Peri-peri"],
+    groups: [
+      { name: "🍗 For the chicken", items: ["300g boneless chicken breast, cut into long strips", "1 tbsp peri-peri seasoning", "Salt, as per taste", "1 egg, beaten"] },
+      { name: "🌽 For the crispy cornflakes coating", items: ["2 cups cornflakes, roughly crushed", "1 tsp peri-peri seasoning", "½ tsp garlic powder", "½ tsp paprika or red chilli powder", "A pinch of salt"] },
+      { name: "🥣 For the creamy yogurt dip", items: ["100g thick Greek yogurt or hung curd", "1 tbsp mayonnaise", "1 tsp peri-peri seasoning", "1 tsp lemon juice", "½ tsp honey", "A pinch of salt"] }
+    ],
+    steps: ["Airfry at 180 degrees for 10–12 mins."]
+  },
+  {
+    id: "afghani-malai-momos-sabudana", title: "Afghani Malai Momos Sabudana",
+    blurb: "Beetroot sabudana momos with a veggie and paneer filling and a creamy Afghani malai sauce.",
+    tags: ["Sabudana", "Momos"],
+    groups: [
+      { items: ["½ cup sabudana", "A little less than ½ cup beetroot blended in water (use pressure cooked beetroot)"] },
+      { name: "For the filling", items: ["Grated carrots", "Lauki", "Paneer", "Crushed peanuts", "Chillies", "Ginger", "Dhania", "Sendha namak", "Black pepper", "Chilli flakes"], note: "Combine everything together." },
+      { name: "For the Afghani malai sauce", items: ["1 tsp oil", "Whole spices: 1 bay leaf, 3 to 4 black peppercorns, a small piece of cinnamon, 1 to 2 green cardamom, 1 black cardamom", "1 inch piece of ginger", "1 green chilli", "8 to 10 cashews", "⅓ cup makhana", "Sendha namak", "½ tsp crushed kasoori methi (optional)", "¼ tsp garam masala (optional)", "½ cup milk"] },
+      { name: "For garnish", items: ["Plain chilli oil", "Crushed peanuts", "Pomegranate arils", "Coriander"] }
+    ],
+    notes: ["Mash sabudana well to make a dough.", "Soak sabudana enough so it is soft."]
+  },
+  {
+    id: "vanilla-butter-cake", title: "Vanilla Butter Cake",
+    blurb: "Classic butter cake with vanilla, made with butter and a little oil.",
+    tags: ["Baking", "Cake"],
+    ingredients: ["250 g all-purpose flour (2 cups)", "200g granulated sugar (1 cup)", "200g salted butter, room temperature", "50g neutral oil (¼ cup)", "5 large eggs, room temperature", "1½ tsp baking powder", "⅓ cup milk (80 mL)", "2 tsp vanilla extract", "¼ tsp salt (only if using unsalted butter)"],
+    steps: ["Preheat oven to 300°F (150°C). Grease and line your baking pan with parchment paper.", "In a mixing bowl, cream the butter and sugar for about 5 minutes until light and fluffy.", "Add the oil and continue mixing until the mixture is pale and fluffy.", "Add the eggs one at a time, mixing well after each addition.", "Add the vanilla extract and mix until combined.", "Sift together the flour, baking powder, and salt (if using).", "Gently mix the dry ingredients into the batter until just combined.", "Add the milk last and mix gently until the batter is smooth and uniform. Avoid overmixing.", "Pour the batter into the prepared pan and smooth the top.", "Bake on the middle rack at 300–325°F (150–163°C) until a toothpick inserted into the center comes out clean or with a few moist crumbs.", "Allow the cake to cool in the pan for about 10–15 minutes before transferring it to a wire rack to cool completely."]
+  },
+  {
+    id: "taiwanese-popcorn-chicken", title: "Taiwanese Popcorn Chicken",
+    blurb: "Marinated chicken thigh bites coated in potato starch, air-fried with Thai basil.",
+    tags: ["Chicken", "Air fryer"],
+    servings: 2, calories: "531", protein: "49g", carbs: "53g", fat: "10g",
+    groups: [
+      { name: "Chicken", items: ["1 lb skinless, boneless chicken thighs, raw", "½ tsp white pepper", "1 tsp Chinese five spice powder", "1½ tbsp minced garlic", "1 tbsp minced ginger", "1 tbsp Shaoxing wine", "2 tbsp soy sauce", "¾ cup coarse potato starch", "1 egg (egg white only, no yolk)", "1 second spray cooking oil"] },
+      { name: "Toppings", items: ["½ tsp salt", "½ tsp five spice powder", "½ tsp brown sugar", "½ tsp white pepper", "1 cup Thai basil"] }
+    ],
+    steps: ["Dice your chicken thighs into small 1 inch pieces.", "In a bowl, mix together white pepper, Chinese five spice powder, minced garlic, minced ginger, Shaoxing wine, soy sauce, and the egg white (no yolk) to make your marinade.", "Add your chicken pieces into the marinade and set aside for 30 minutes or overnight in the refrigerator.", "Pour your potato starch onto a plate and fully coat your chicken pieces in the potato starch.", "Coat your air fryer tray with spray oil, place your potato-starch-coated chicken in the tray, and lightly spray the chicken with more oil.", "Cook in your air fryer at 390°F for 13–15 minutes, flipping halfway through, or until crispy and golden brown.", "Add your Thai basil on top of the cooked chicken and air fry for another 2–3 minutes.", "In a bowl, mix together salt, five spice powder, brown sugar, and white pepper. Sprinkle the seasoning mix on top of your cooked chicken and enjoy!"],
+    notes: ["Macros are per serving. The recipe makes 2 servings."]
+  },
+  {
+    id: "protein-rich-tofu-tikki-roll", title: "Protein-Rich Tofu Tikki Roll",
+    blurb: "Tofu tikkis in a chapati roll with lettuce, sriracha and lemon.",
+    tags: ["Tofu", "Wrap", "Protein"],
+    calories: "~300–350", protein: "~17–19g",
+    groups: [
+      { name: "For the tofu tikki (makes 11)", items: ["250 g tofu", "1 medium onion, finely chopped", "1 handful coriander leaves", "10 mint leaves", "1-inch ginger, finely chopped", "2 green chillies, finely chopped", "1 tsp cumin", "1 tsp salt, or to taste", "3 tbsp besan (chickpea flour)"] },
+      { name: "For the roll", items: ["1 chapati", "2 lettuce leaves", "3 tofu tikkis", "Sriracha sauce", "Homemade garlic sauce (optional)", "Lemon juice"] }
+    ],
+    steps: ["Crumble the tofu using your hands.", "Add the finely chopped onion, coriander, mint, ginger and green chillies.", "Add cumin, salt and besan. Mix everything well.", "Shape the mixture into 11 small patties.", "Cook on a lightly greased tawa until golden on both sides, or air-fry at 180°C for approximately 10 minutes, turning halfway through.", "To assemble the roll, place lettuce on a chapati, add 3 tofu tikkis, and drizzle with homemade sriracha and garlic sauces.", "Roll tightly, toast on both sides and finish with a squeeze of lemon juice."],
+    notes: ["A vegetarian meal that provides plant-based protein and iron. The vitamin C from lemon also helps your body absorb iron from plant foods.", "Calories and protein above are for 1 complete roll. Per tofu tikki: 50 kcal, 4–5 g protein. 3 tofu tikkis: 150 kcal, 14 g protein.", "Nutrition values are estimates and vary with the tofu brand, chapati size, sauces and cooking oil."]
+  },
+  {
+    id: "cake", title: "Cake",
+    blurb: "Simple cake with a chocolate option and a cocoa syrup.",
+    tags: ["Baking", "Cake"],
+    groups: [
+      { items: ["4 eggs", "¼ kg maida (1 medium glass)", "⅛ kg sugar (½ glass)", "⅛ kg butter (½ glass)", "1 spoon essence", "1 spoon baking powder", "2 spoons corn flour"], note: "For chocolate cake, take out 1 spoon flour and add 1 spoon cocoa powder." },
+      { name: "For the syrup", items: ["½ small cup cocoa powder", "Powdered sugar, a little less than the cocoa powder", "1 tablespoon maida", "Pinch of salt"], note: "Mix everything well." },
+      { name: "Syrup: in a pan", items: ["1 tablespoon butter", "2 small cups milk", "3–4 drops vanilla essence"], note: "Boil well. Add the cocoa mixture and mix well. Add essence and sugar if required." }
+    ]
   }
 ];
 
@@ -154,7 +267,7 @@ function el(tag, props, ...kids) {
 
 function matches(r) {
   const q = query.trim().toLowerCase();
-  const hay = [r.title, r.blurb, ...r.tags, ...(r.groups ? r.groups.flatMap(g => g.items) : r.ingredients).map(i => i[1])].join(" ").toLowerCase();
+  const hay = [r.title, r.blurb, ...r.tags, ...(r.groups ? r.groups.flatMap(g => g.items) : r.ingredients).map(i => Array.isArray(i) ? i[1] : i)].join(" ").toLowerCase();
   return (!q || hay.includes(q)) && (!activeTag || r.tags.includes(activeTag));
 }
 
@@ -197,7 +310,7 @@ function home() {
 
 function facts(r) {
   const f = (v, l) => v ? el("div", {}, el("b", {}, String(v)), el("span", {}, l)) : "";
-  const items = [f(r.servings, r.servings === 1 ? "serving" : "servings"), f(r.calories, "calories"), f(r.protein, "protein"), f(r.fibre, "fibre")].filter(Boolean);
+  const items = [f(r.servings, r.servings === 1 ? "serving" : "servings"), f(r.calories, "calories"), f(r.protein, "protein"), f(r.fibre, "fibre"), f(r.carbs, "carbs"), f(r.fat, "fat")].filter(Boolean);
   return items.length ? el("div", { class: "facts" }, items) : "";
 }
 
@@ -206,7 +319,8 @@ function detail(r) {
   const groups = r.groups || [{ items: r.ingredients }];
   const ing = el("div", {}, groups.flatMap(g => [
     g.name ? el("h4", {}, g.name) : "",
-    el("ul", { class: "ing" }, g.items.map(([e, t]) => {
+    el("ul", { class: "ing" }, g.items.map(it => {
+      const [e, t] = Array.isArray(it) ? it : ["•", it];
       const li = el("li", {}, el("span", { class: "e" }, e), el("span", {}, t));
       li.addEventListener("click", () => li.classList.toggle("done"));
       return li;
@@ -220,7 +334,9 @@ function detail(r) {
     facts(r),
     el("div", { class: "cols" },
       el("section", {}, el("h3", {}, "Ingredients"), ing, el("p", { class: "hint" }, "Tap an ingredient to cross it off.")),
-      el("section", {}, el("h3", {}, "How to make it"), el("ol", { class: "steps" }, r.steps.map(s => el("li", {}, s))))
+      el("section", {},
+        r.steps ? [el("h3", {}, "How to make it"), el("ol", { class: "steps" }, r.steps.map(s => el("li", {}, s)))] : "",
+        r.notes ? [el("h3", { class: r.steps ? "nh" : "" }, "Notes"), el("ul", { class: "notes" }, r.notes.map(s => el("li", {}, s)))] : "")
     )
   );
   window.scrollTo(0, 0);
