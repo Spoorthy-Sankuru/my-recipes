@@ -18,10 +18,7 @@ a{color:inherit}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .sub{color:var(--muted);margin:8px 0 0}
-input[type=search]{width:100%;margin:28px 0 8px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:6px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
-.tag{border:1px solid var(--line);background:none;border-radius:99px;padding:4px 12px;font-size:.9rem;cursor:pointer;color:var(--muted)}
-.tag[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=search]{width:100%;margin:28px 0 20px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:6px}
 .row{display:block;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
 .row:last-child{border-bottom:1px solid var(--line)}
 .row h2{font-size:1.5rem}
@@ -62,7 +59,6 @@ const RECIPES = [
     title: "Spicy Ramen Bowl",
     blurb: "Shirataki noodles in a Thai red curry coconut broth with gochujang tofu.",
     servings: 1, calories: "~365", protein: "~20g", fibre: "~7g",
-    tags: ["Spicy", "Noodles", "Tofu", "Single serve"],
     ingredients: [
       ["🍜", "½ packet shirataki noodles"],
       ["🥥", "120ml Real Thai Lite coconut milk"],
@@ -98,7 +94,6 @@ const RECIPES = [
     id: "soya-kebab-paratha-wrap",
     title: "Soya Kebab Paratha Wrap",
     blurb: "Cheesy soya kebabs rolled in a paratha with mint chutney and cucumber yogurt.",
-    tags: ["Wrap", "Soya", "Paratha", "Kebab"],
     groups: [
       { name: "🤎 Soya kebabs", items: [
         ["•", "2 cups boiled and squeezed soya granules"],
@@ -143,7 +138,6 @@ const RECIPES = [
     id: "walnut-banana-bread",
     title: "Walnut Banana Bread",
     blurb: "Banana loaf with walnuts and optional raisins, sweetened with maple syrup or sugar.",
-    tags: ["Baking", "Bread", "Walnuts"],
     ingredients: [
       ["🍌", "3 ripe bananas"],
       ["🧈", "½ cup (8 tbsp) softened butter"],
@@ -169,7 +163,6 @@ const RECIPES = [
   {
     id: "biryani", title: "Biryani",
     blurb: "Chicken biryani with whole spices, fried onions, mint and lemon.",
-    tags: ["Chicken", "Rice", "Biryani"],
     groups: [
       { items: ["Chicken kg", "Rice 3/4 kg", "Curd 200 gms", "Ghee and oil", "Lavangalu 12", "Ilachi 12", "Chekka 6 small pieces", "Star anise 1", "Sahjeera 1 tsp", "Biryani leaf 3", "Painavi anni powder", "Ginger garlic paste 3 tsp", "Ghee", "Karam pasupu", "Salt", "Pudina, coriander", "Lemon 3", "2 onions, fried"] },
       { name: "For the rice", items: ["Salt", "5 lavangalu", "5 ilachilu", "½ tsp sahjeera", "½ nutmeg", "Japatri", "3 maratimoggalu", "Tsp ghee"] }
@@ -178,7 +171,6 @@ const RECIPES = [
   {
     id: "murukulu", title: "Murukulu",
     blurb: "Crunchy rice flour and besan snack with ajwain and sesame.",
-    tags: ["Snack"],
     groups: [
       { items: ["1 glass rice flour", "1½ glass besan", "1 spoon ajwain", "3–4 tablespoons chilli powder", "2–3 salt", "1 fist sesame seeds"] },
       { name: "To grind in a mixer", items: ["1 teaspoon cumin seeds", "7–8 pods", "1 spoon ajwain", "Garlic"] }
@@ -188,7 +180,6 @@ const RECIPES = [
   {
     id: "peri-peri-chicken-tenders", title: "Peri Peri Chicken Tenders with Creamy Yogurt Dip",
     blurb: "Air-fried chicken strips in a cornflake crust with a peri-peri yogurt dip.",
-    tags: ["Chicken", "Air fryer", "Peri-peri"],
     groups: [
       { name: "🍗 For the chicken", items: ["300g boneless chicken breast, cut into long strips", "1 tbsp peri-peri seasoning", "Salt, as per taste", "1 egg, beaten"] },
       { name: "🌽 For the crispy cornflakes coating", items: ["2 cups cornflakes, roughly crushed", "1 tsp peri-peri seasoning", "½ tsp garlic powder", "½ tsp paprika or red chilli powder", "A pinch of salt"] },
@@ -199,7 +190,6 @@ const RECIPES = [
   {
     id: "afghani-malai-momos-sabudana", title: "Afghani Malai Momos Sabudana",
     blurb: "Beetroot sabudana momos with a veggie and paneer filling and a creamy Afghani malai sauce.",
-    tags: ["Sabudana", "Momos"],
     groups: [
       { items: ["½ cup sabudana", "A little less than ½ cup beetroot blended in water (use pressure cooked beetroot)"] },
       { name: "For the filling", items: ["Grated carrots", "Lauki", "Paneer", "Crushed peanuts", "Chillies", "Ginger", "Dhania", "Sendha namak", "Black pepper", "Chilli flakes"], note: "Combine everything together." },
@@ -211,14 +201,12 @@ const RECIPES = [
   {
     id: "vanilla-butter-cake", title: "Vanilla Butter Cake",
     blurb: "Classic butter cake with vanilla, made with butter and a little oil.",
-    tags: ["Baking", "Cake"],
     ingredients: ["250 g all-purpose flour (2 cups)", "200g granulated sugar (1 cup)", "200g salted butter, room temperature", "50g neutral oil (¼ cup)", "5 large eggs, room temperature", "1½ tsp baking powder", "⅓ cup milk (80 mL)", "2 tsp vanilla extract", "¼ tsp salt (only if using unsalted butter)"],
     steps: ["Preheat oven to 300°F (150°C). Grease and line your baking pan with parchment paper.", "In a mixing bowl, cream the butter and sugar for about 5 minutes until light and fluffy.", "Add the oil and continue mixing until the mixture is pale and fluffy.", "Add the eggs one at a time, mixing well after each addition.", "Add the vanilla extract and mix until combined.", "Sift together the flour, baking powder, and salt (if using).", "Gently mix the dry ingredients into the batter until just combined.", "Add the milk last and mix gently until the batter is smooth and uniform. Avoid overmixing.", "Pour the batter into the prepared pan and smooth the top.", "Bake on the middle rack at 300–325°F (150–163°C) until a toothpick inserted into the center comes out clean or with a few moist crumbs.", "Allow the cake to cool in the pan for about 10–15 minutes before transferring it to a wire rack to cool completely."]
   },
   {
     id: "taiwanese-popcorn-chicken", title: "Taiwanese Popcorn Chicken",
     blurb: "Marinated chicken thigh bites coated in potato starch, air-fried with Thai basil.",
-    tags: ["Chicken", "Air fryer"],
     servings: 2, calories: "531", protein: "49g", carbs: "53g", fat: "10g",
     groups: [
       { name: "Chicken", items: ["1 lb skinless, boneless chicken thighs, raw", "½ tsp white pepper", "1 tsp Chinese five spice powder", "1½ tbsp minced garlic", "1 tbsp minced ginger", "1 tbsp Shaoxing wine", "2 tbsp soy sauce", "¾ cup coarse potato starch", "1 egg (egg white only, no yolk)", "1 second spray cooking oil"] },
@@ -230,7 +218,6 @@ const RECIPES = [
   {
     id: "protein-rich-tofu-tikki-roll", title: "Protein-Rich Tofu Tikki Roll",
     blurb: "Tofu tikkis in a chapati roll with lettuce, sriracha and lemon.",
-    tags: ["Tofu", "Wrap", "Protein"],
     calories: "~300–350", protein: "~17–19g",
     groups: [
       { name: "For the tofu tikki (makes 11)", items: ["250 g tofu", "1 medium onion, finely chopped", "1 handful coriander leaves", "10 mint leaves", "1-inch ginger, finely chopped", "2 green chillies, finely chopped", "1 tsp cumin", "1 tsp salt, or to taste", "3 tbsp besan (chickpea flour)"] },
@@ -242,7 +229,6 @@ const RECIPES = [
   {
     id: "cake", title: "Cake",
     blurb: "Simple cake with a chocolate option and a cocoa syrup.",
-    tags: ["Baking", "Cake"],
     groups: [
       { items: ["4 eggs", "¼ kg maida (1 medium glass)", "⅛ kg sugar (½ glass)", "⅛ kg butter (½ glass)", "1 spoon essence", "1 spoon baking powder", "2 spoons corn flour"], note: "For chocolate cake, take out 1 spoon flour and add 1 spoon cocoa powder." },
       { name: "For the syrup", items: ["½ small cup cocoa powder", "Powdered sugar, a little less than the cocoa powder", "1 tablespoon maida", "Pinch of salt"], note: "Mix everything well." },
@@ -252,7 +238,7 @@ const RECIPES = [
 ];
 
 const app = document.getElementById("app");
-let query = "", activeTag = "";
+let query = "";
 
 function el(tag, props, ...kids) {
   const n = document.createElement(tag);
@@ -267,15 +253,15 @@ function el(tag, props, ...kids) {
 
 function matches(r) {
   const q = query.trim().toLowerCase();
-  const hay = [r.title, r.blurb, ...r.tags, ...(r.groups ? r.groups.flatMap(g => g.items) : r.ingredients).map(i => Array.isArray(i) ? i[1] : i)].join(" ").toLowerCase();
-  return (!q || hay.includes(q)) && (!activeTag || r.tags.includes(activeTag));
+  const hay = [r.title, r.blurb, ...(r.groups ? r.groups.flatMap(g => g.items) : r.ingredients).map(i => Array.isArray(i) ? i[1] : i)].join(" ").toLowerCase();
+  return !q || hay.includes(q);
 }
 
 function renderList(listEl) {
   listEl.replaceChildren();
   const found = RECIPES.filter(matches);
   if (!found.length) {
-    listEl.append(el("p", { class: "empty" }, "No recipes match. Try a different word or clear the tag filter."));
+    listEl.append(el("p", { class: "empty" }, "No recipes match. Try a different word."));
     return;
   }
   found.forEach(r => listEl.append(
@@ -286,24 +272,13 @@ function renderList(listEl) {
 function home() {
   document.title = "My Recipes";
   const list = el("div");
-  const tagBar = el("div", { class: "tags" });
-  const allTags = [...new Set(RECIPES.flatMap(r => r.tags))];
-  allTags.forEach(t => {
-    const b = el("button", { class: "tag", "aria-pressed": "false", type: "button" }, t);
-    b.addEventListener("click", () => {
-      activeTag = activeTag === t ? "" : t;
-      tagBar.querySelectorAll(".tag").forEach(x => x.setAttribute("aria-pressed", String(x.textContent === activeTag)));
-      renderList(list);
-    });
-    tagBar.append(b);
-  });
-  const search = el("input", { type: "search", placeholder: "Search by name, ingredient or tag", "aria-label": "Search recipes" });
+  const search = el("input", { type: "search", placeholder: "Search by name or ingredient", "aria-label": "Search recipes" });
   search.value = query;
   search.addEventListener("input", () => { query = search.value; renderList(list); });
   app.replaceChildren(
     el("h1", {}, "My recipes"),
     el("p", { class: "sub" }, RECIPES.length + (RECIPES.length === 1 ? " recipe" : " recipes") + " so far"),
-    search, tagBar, list
+    search, list
   );
   renderList(list);
 }
